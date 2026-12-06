@@ -1,0 +1,24 @@
+name: Espelhar repo da org
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar main da org para o main deste repo
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          git clone --bare --single-branch --branch main \
+            https://github.com/agenda-tech-brasil/agenda-tech-brasil-site.git src
+          cd src
+          git push --force \
+            "https://x-access-token:${MIRROR_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            main:main
