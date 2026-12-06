@@ -2,7 +2,8 @@ name: Espelhar repo da org
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # todo dia às 06:00 UTC (03:00 de Brasília)
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
