@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  # reativar o próprio workflow (keepalive)
+  actions: write
 
 jobs:
   sync:
@@ -23,3 +25,11 @@ jobs:
           git push --force \
             "https://x-access-token:${MIRROR_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             main:main
+
+      # O GitHub desliga workflows agendados após 60 dias sem atividade no
+      # repo. Reativar o workflow a cada execução zera essa contagem.
+      - name: Keepalive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/mirror.yml/enable"
